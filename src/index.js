@@ -4,7 +4,7 @@ import App from './App';
 import * as serviceWorker from './serviceWorker';
 const options={
     title:'News',
-   
+
     css: {
         title: 'color:red;font-weight:bold'
     }
