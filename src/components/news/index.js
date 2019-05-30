@@ -3,7 +3,7 @@ import React, { useEffect } from "react";
 import useIEXEventSource from "../../services/iex/useIEXEventSource";
 import styled from "styled-components";
 import moment from "moment";
-import getDefImage from './defaultImages'
+import getDefImage from "./defaultImages";
 
 const Wrapper = styled.div`
   background-color: #fff;
@@ -29,7 +29,7 @@ const ItemWrapper = styled.div`
   font-weight: 400;
   margin-bottom: 10px;
 `;
-const Title = styled.div`
+const ItemTitle = styled.div`
   display: flex;
   font-size: 24px;
   font-weight: 600;
@@ -107,56 +107,63 @@ const DescriptionRow = styled.div`
   cursor: pointer;
 `;
 
-const NewsItem = ({
-  url,
-  headline,
-  related,
-  datetime,
-  image,
-  source,
-  summary,
-    sector
-}) => {
-  let date = moment(datetime);
-  date = date.format("MMMM Do YYYY");
-  return (
-    <div className="row">
-      <div className="col-lg-4 col-sm-12">
-        <ImgWrapper>
-          <a href={url} target="_blank">
-            <Img src={image} onError={(e)=> {
-              e.target.src = getDefImage(sector);
-              e.onerror='';
-            }} />
+const Title = styled.div`
+  padding: 5px;
+  color: #333;
+  font-size: 26px;
+  font-weight: 600;
+  ${props=> props.css}
+`;
 
-          </a>
-        </ImgWrapper>
+const NewsItem = React.memo(
+  ({ url, headline, related, datetime, image, source, summary, sector }) => {
+    const [useDefaultImage, setUseDefaultImage] = React.useState(true);
+    let date = moment(datetime);
+    date = date.format("MMMM Do YYYY");
+    return (
+      <div className="row">
+        <div className="col-lg-4 col-sm-12">
+          <ImgWrapper>
+            <a href={url} target="_blank">
+              <Img
+                src={image}
+                onError={e => {
+                  if (useDefaultImage) {
+                    e.target.src = getDefImage(sector);
+                    setUseDefaultImage(false);
+                  }
+                }}
+              />
+            </a>
+          </ImgWrapper>
+        </div>
+        <div className="col-lg-8">
+          <ItemWrapper>
+            <ItemTitle>
+              <TitleLink href={url} target="_blank">
+                {headline}
+              </TitleLink>
+            </ItemTitle>
+            <InfoRow>
+              <InfoRowSymbol>
+                {related}
+                <InfoRowDate>{date}</InfoRowDate>
+              </InfoRowSymbol>
+            </InfoRow>
+
+            <AuthorRow>{source}</AuthorRow>
+            <DescriptionRow>
+              <p>{summary}</p>
+            </DescriptionRow>
+          </ItemWrapper>
+        </div>
       </div>
-      <div className="col-lg-8" >
-      <ItemWrapper>
-        <Title>
-          <TitleLink href={url} target="_blank">
-            {headline}
-          </TitleLink>
-        </Title>
-        <InfoRow>
-          <InfoRowSymbol>
-            {related}
-            <InfoRowDate>{date}</InfoRowDate>
-          </InfoRowSymbol>
-        </InfoRow>
+    );
+  }
+);
 
-        <AuthorRow>{source}</AuthorRow>
-        <DescriptionRow>
-          <p>{summary}</p>
-        </DescriptionRow>
-      </ItemWrapper>
-      </div>
-    </div>
-  );
-};
-
-const News = ({ symbol, company:{sector}} ) => {
+const News = React.memo(({ symbol, company: { sector } , options}) => {
+  const  {title, css:{title:cssTitle}} = options;
   const { data, setSymbol } = useIEXEventSource(
     "news",
     symbol,
@@ -170,9 +177,21 @@ const News = ({ symbol, company:{sector}} ) => {
 
   return (
     <Wrapper>
-      {symbol && data.length && data.reverse().map(d => <NewsItem key={`news-${d.datetime}`} {...d} sector={{sector}} />)}
+      {title && <Title css={cssTitle}>{title}</Title>}
+
+      {symbol &&
+        data.length &&
+        data
+          .reverse()
+          .map((d, i) => (
+             <NewsItem
+              key={`news-${i}-${d.datetime}`}
+              {...d}
+              sector={{ sector }}
+            />
+          ))}
     </Wrapper>
   );
-};
+});
 
 export default News;

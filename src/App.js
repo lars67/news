@@ -3,7 +3,8 @@ import {getParameterByName} from './utils';
 import Content from "./components/news";
 import _  from 'lodash';
 import useIEXFetch from './services/iex/useIEXFetch'
-
+import './assets/bootstrap.css';
+import './assets/bootstrap-grid.css';
 function App({options}) {
   const  [symbol, setSymbol ] = useState((getParameterByName('symbol') || _.get(options, ['symbol'], 'INTC')) .toUpperCase());
   const { data:company, setQuery, loading} = useIEXFetch(
@@ -17,7 +18,7 @@ function App({options}) {
     symbol && setQuery({ symbol });
   },[symbol, setQuery])
   return (
-      !loading && <Content symbol={symbol} company={company}/>
+      !loading && <Content symbol={symbol} company={company} options={options}/>
 
   );
 }
