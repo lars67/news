@@ -70,8 +70,10 @@
     "workbox-webpack-plugin": "3.6.3"
   },
   "scripts": {
-    "start": "node scripts/start.js",
-    "build": "node scripts/build.js"
+    "start": "REACT_APP_TESTER=true node scripts/start.js",
+    "start-cli": "node scripts/start.js",
+    "build": "node scripts/build.js",
+    "build-tester": "REACT_APP_TESTER=true node scripts/build.js"
   },
   "eslintConfig": {
     "extends": "react-app"

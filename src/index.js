@@ -29,22 +29,32 @@ const options = {
   }
 };
 if (!process.env.NODE_ENV || process.env.NODE_ENV === "development") {
-  ReactDOM.render(
-    <Tester options={options} />,
-    document.getElementById("xabnews")
-  );
+  if (process.env.REACT_APP_TESTER) {
+    ReactDOM.render(
+      <Tester options={options} />,
+      document.getElementById("xabnews")
+    );
+  } else {
+    ReactDOM.render(
+      <App options={options} />,
+      document.getElementById("xabnews")
+    );
+  }
 } else {
   // production code
-  // window.xabNews = function(elm, options) {
-  ReactDOM.render(
-    <Tester options={options} />,
-    document.getElementById("xabnews")
-  );
-  // ReactDOM.render(
-  // <App options={options} />,
-  //elm || document.getElementById("xabnews")
-  //);
-  // };
+  if (process.env.REACT_APP_TESTER) {
+    window.xabNews = function(elm, options) {
+      ReactDOM.render(
+        <Tester options={options} />,
+        elm || document.getElementById("xabnews")
+      );
+    };
+  } else {
+    ReactDOM.render(
+      <Tester options={options} />,
+      document.getElementById("xabnews")
+    );
+  }
 }
 
 //ReactDOM.render(<App />, document.getElementById('xabchart'));
