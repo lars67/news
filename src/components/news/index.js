@@ -1,12 +1,19 @@
-import React, { useEffect } from "react";
-import Img from "react-image";
+import React, { useEffect, useLayoutEffect } from "react";
 import useIEXEventSource from "../../services/iex/useIEXEventSource";
 import styled from "styled-components";
-import moment from "moment";
-import getDefImage from "./defaultImages";
 import PanelItem from "./PanelItem";
 import GridItem from "./GridItem";
 import { outlined } from "./utils";
+import ReactTooltip from "react-tooltip";
+import loadingImg from "../../assets/loading.gif";
+
+const Loading = styled.div`
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 5;
+`;
 
 const Title = styled.div`
   padding: 5px;
@@ -25,64 +32,77 @@ const Wrapper = styled.div`
   ${outlined}
 `;
 
-const News = React.memo(
-  ({ symbol, company: { sector }, options, outlined = '' }) => {
-    const {
-      title,
-      css: { wrapper, view }
-    } = options;
+const News = React.memo(({ company: { sector }, options, outlined = "" }) => {
+  const {
+    symbol,
+    title,
+    view,
+    css: { wrapper }
+  } = options;
 
-    const { data, setSymbol } = useIEXEventSource(
-      "news",
-      symbol,
-      item => item,
-      []
-    );
+  const { data, setSymbol, loading } = useIEXEventSource(
+    "news",
+    symbol,
+    item => item,
+    [symbol]
+  );
 
-    useEffect(() => {
-      setSymbol(symbol);
-    }, [symbol]);
+  useEffect(() => {
+    setSymbol(symbol);
+  }, [symbol]);
 
-    let actualData = [...data.reverse()];
-    if (options.showNews) {
-      actualData.splice(options.showNews);
-    }
-    console.log("News", outlined, options);
-    return (
-      <Wrapper css={wrapper} outlined={outlined==='wrapper'}>
-        {title && (
-          <Title
-            css={options.css[view || "panel"].title}
-            outlined={outlined==='title'}
-          >
-            {title}
-          </Title>
-        )}
-
-        {symbol &&
-          actualData.length &&
-          actualData.map((d, i) =>
-            options.view === "panel" ? (
-              <PanelItem
-                outlined={outlined}
-                options={options}
-                key={`news-${i}-${d.datetime}`}
-                {...d}
-                sector={{ sector }}
-              />
-            ) : (
-              <GridItem
-                options={options}
-                outlined={outlined}
-                key={`news-${i}-${d.datetime}`}
-                {...d}
-                sector={{ sector }}
-              />
-            )
-          )}
-      </Wrapper>
-    );
+  let actualData = [...data].reverse();
+  if (options.showNews) {
+    actualData.splice(options.showNews);
   }
-);
+
+  useLayoutEffect(() => {
+    ReactTooltip && ReactTooltip.rebuild();
+  });
+
+  return (
+    <Wrapper css={wrapper} outlined={outlined === "wrapper"}>
+      {title && (
+        <Title
+          css={options.css[view || "panel"].title}
+          outlined={outlined === "title"}
+        >
+          {title}
+        </Title>
+      )}
+      {loading ? (
+        <Loading>
+          <img src={loadingImg} alt={"Loading"} />
+        </Loading>
+      ) : (
+        actualData.map((d, i) =>
+          options.view === "panel" ? (
+            <PanelItem
+              outlined={outlined}
+              options={options}
+              key={`news-${i}-${d.datetime}`}
+              {...d}
+              sector={{ sector }}
+            />
+          ) : (
+            <GridItem
+              options={options}
+              outlined={outlined}
+              key={`news-${i}-${d.datetime}`}
+              {...d}
+              sector={{ sector }}
+            />
+          )
+        )
+      )}
+
+      <ReactTooltip
+        getContent={dataTip =>
+          dataTip ? <div style={{ width: "500px" }}>{dataTip}</div> : null
+        }
+      />
+    </Wrapper>
+  );
+});
 
 export default News;

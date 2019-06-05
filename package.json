@@ -1,8 +1,9 @@
 {
-  "name": "chart",
+  "name": "xabnews",
   "version": "0.1.0",
   "private": true,
-  "homepage": "/xabstest",
+  "config" : { "home" : "/xabnews" },
+  "homepage": "https://top.softcapital.com/xabs",
   "dependencies": {
     "@babel/core": "7.1.0",
     "@fortawesome/fontawesome-svg-core": "^1.2.18",
@@ -57,6 +58,8 @@
     "react-dom": "^16.8.6",
     "react-image": "^2.1.1",
     "react-stockcharts": "^0.7.8",
+    "react-switch": "^5.0.0",
+    "react-tooltip": "^3.10.0",
     "react-virtualized-auto-sizer": "^1.0.2",
     "resolve": "1.8.1",
     "sass-loader": "7.1.0",
@@ -70,9 +73,9 @@
     "workbox-webpack-plugin": "3.6.3"
   },
   "scripts": {
-    "start": "REACT_APP_TESTER=true node scripts/start.js",
-    "start-cli": "node scripts/start.js",
-    "build": "node scripts/build.js",
+    "start-tester": "REACT_APP_TESTER=true node scripts/start.js",
+    "start": "node scripts/start.js",
+    "build": " node scripts/build.js",
     "build-tester": "REACT_APP_TESTER=true node scripts/build.js"
   },
   "eslintConfig": {

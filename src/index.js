@@ -3,29 +3,42 @@ import ReactDOM from "react-dom";
 import App from "./App";
 import Tester from "./components/tester";
 import * as serviceWorker from "./serviceWorker";
+
 const options = {
+  symbol:'AAPL',
   view: "panel",
   title: "News",
   showNews: 1,
-
+  showImg: true,
+  showTooltip: true,
+  id : "xabnews",
   css: {
     panel: {
       wrapper: "",
       title: "color:red;font-weight:bold",
-      row: "background-color:#afa;",
+      row: "",
       leftColumn: "",
-      imageWrapper: "border:3px solid green",
+      imageWrapper: "",
       image: "border:1px #F08 solid",
-      rightColumn: "border:1px red solid",
-      itemWrapper: "backround-color:#FFA",
+      rightColumn: "",
+      itemWrapper: "",
       itemTitle: "color:red",
-      itemLink: "color:#ffa",
+      itemLink: "",
       infoRow: "",
       infoRowSymbol: "",
       infoRowDate: "",
-      descriptionRow: "color:red"
+      descriptionRow: "color:blue"
     },
-    grid: { wrapper: "" }
+    grid: {
+      wrapper: "",
+      title: "color:red;font-weight:bold",
+      row: "",
+      imageWrapper: "",
+      image: "",
+      itemTitle: "color:red",
+      itemLink: "",
+      infoRowDate: ""
+    }
   }
 };
 if (!process.env.NODE_ENV || process.env.NODE_ENV === "development") {
@@ -43,17 +56,17 @@ if (!process.env.NODE_ENV || process.env.NODE_ENV === "development") {
 } else {
   // production code
   if (process.env.REACT_APP_TESTER) {
-    window.xabNews = function(elm, options) {
-      ReactDOM.render(
-        <Tester options={options} />,
-        elm || document.getElementById("xabnews")
-      );
-    };
-  } else {
     ReactDOM.render(
       <Tester options={options} />,
       document.getElementById("xabnews")
     );
+  } else {
+    window.xabNews = function(elm, options) {
+      ReactDOM.render(
+          <App options={options} />,
+        elm || document.getElementById("xabnews")
+      );
+    };
   }
 }
 

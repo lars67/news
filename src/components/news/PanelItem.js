@@ -4,16 +4,22 @@ import moment from "moment";
 import getDefImage from "./defaultImages";
 import { outlined, StyledDiv } from "./utils";
 
-const Row = styled(StyledDiv).attrs({ className: "row" })`${outlined}`;
+const Row = styled(StyledDiv).attrs({ className: "row" })`
+  ${outlined}
+`;
 
 const LeftColumn = styled(StyledDiv).attrs({
-    className: "col-lg-4 col-sm-12"
+  className: "col-lg-4 col-sm-12",
+  ["data-tip"]: ({ showTooltip }) => (Boolean(showTooltip) ? showTooltip : "")
+})`
+  ${outlined}
+`;
 
-})`${outlined}`;
 const RightColumn = styled(StyledDiv).attrs({
-    className: "col-lg-8"
-
-})`${outlined}`;
+  className: ({ showImg }) => (showImg ? "col-lg-8" : "col-lg-12")
+})`
+  ${outlined}
+`;
 
 const ItemWrapper = styled.div`
   background-color: #fff;
@@ -30,8 +36,7 @@ const ItemWrapper = styled.div`
   min-height: 320px;
   font-weight: 400;
   margin-bottom: 10px;
-    ${outlined}
-
+  ${outlined}
 `;
 const ItemTitle = styled.div`
   display: flex;
@@ -120,85 +125,118 @@ const DescriptionRow = styled.div`
 `;
 
 const PanelItem = React.memo(
-    ({
-         url,
-         headline,
-         related,
-         datetime,
-         image,
-         source,
-         summary,
-         sector,
-         options,
-         outlined
-     }) => {
-        const [useDefaultImage, setUseDefaultImage] = React.useState(true);
-        const {
-           css: {panel:{
-                row,
-                leftColumn,
-                imageWrapper,
-                image: cssImage,
-                rightColumn,
-                itemWrapper,
-                itemTitle,
-                itemLink,
-                infoRow,
-                infoRowSymbol,
-                infoRowDate,
-                descriptionRow
-            }}
-        } = options;
-        let date = moment(datetime);
-        date = date.format("MMMM Do YYYY");
-        console.log("image", image, useDefaultImage);
-        return (
-            <Row css={row} outlined={outlined==='row'}>
-                <LeftColumn css={leftColumn} outlined={outlined==='leftColumn'}>
-                    <ImgWrapper css={imageWrapper} outlined={outlined==='imageWrapper'}>
-                        <a href={url} target="_blank">
-                            <Image
-                                css={cssImage}
-                                outlined={outlined==='cssImage'}
-                                src={image}
-                                onLoad={e => {
-                                    console.log("===>", e.target.src);
-                                }}
-                                onError={e => {
-                                    if (useDefaultImage) {
-                                        e.target.src = getDefImage(sector);
-                                        setUseDefaultImage(false);
-                                    }
-                                }}
-                            />
-                        </a>
-                    </ImgWrapper>
-                </LeftColumn>
-                <RightColumn css={rightColumn} outlined={outlined==='rightColumn'}>
-                    <ItemWrapper css={itemWrapper} outlined={outlined==='itemWrapper'}>
-                        <ItemTitle css={itemTitle} outlined={outlined==='itemTitle'}>
-                            <TitleLink href={url} target="_blank" css={itemLink} outlined={outlined==='itemLink'}>
-                                {headline}
-                            </TitleLink>
-                        </ItemTitle>
-                        <InfoRow css={infoRow} outlined={outlined==='infoRow'}>
-                            <InfoRowSymbol css={infoRowSymbol} outlined={outlined==='infoRowSymbol'}>
-                                {related}
-                                <InfoRowDate css={infoRowDate} outlined={outlined==='infoRowDate'}>{date}</InfoRowDate>
-                            </InfoRowSymbol>
-                        </InfoRow>
+  ({
+    url,
+    headline,
+    related,
+    datetime,
+    image,
+    source,
+    summary,
+    sector,
+    options,
+    outlined
+  }) => {
+    const [useDefaultImage, setUseDefaultImage] = React.useState(true);
+    const {
+      showImg,
+      showTooltip,
+      css: {
+        panel: {
+          row,
+          leftColumn,
+          imageWrapper,
+          image: cssImage,
+          rightColumn,
+          itemWrapper,
+          itemTitle,
+          itemLink,
+          infoRow,
+          infoRowSymbol,
+          infoRowDate,
+          descriptionRow
+        }
+      }
+    } = options;
+    useEffect(() => {
+      showImg && setUseDefaultImage(true);
+    }, [showImg]);
+    let date = moment(datetime);
+    date = date.format("MMMM Do YYYY");
+    return (
+      <Row css={row} outlined={outlined === "row"}>
+        {showImg && (
+          <LeftColumn
+            css={leftColumn}
+            outlined={outlined === "leftColumn"}
+            showTooltip={showTooltip && summary}
+          >
+            <ImgWrapper
+              css={imageWrapper}
+              outlined={outlined === "imageWrapper"}
+            >
+              <a href={url} target="_blank">
+                <Image
+                  css={cssImage}
+                  outlined={outlined === "cssImage"}
+                  src={image}
+                  onLoad={e => {
+                    console.log("===>", e.target.src);
+                  }}
+                  onError={e => {
+                    if (useDefaultImage) {
+                      e.target.src = getDefImage(sector);
+                      setUseDefaultImage(false);
+                    }
+                  }}
+                />
+              </a>
+            </ImgWrapper>
+          </LeftColumn>
+        )}
+        <RightColumn
+          css={rightColumn}
+          outlined={outlined === "rightColumn"}
+          showImg={showImg}
+        >
+          <ItemWrapper css={itemWrapper} outlined={outlined === "itemWrapper"}>
+            <ItemTitle css={itemTitle} outlined={outlined === "itemTitle"}>
+              <TitleLink
+                href={url}
+                target="_blank"
+                css={itemLink}
+                outlined={outlined === "itemLink"}
+              >
+                {headline}
+              </TitleLink>
+            </ItemTitle>
+            <InfoRow css={infoRow} outlined={outlined === "infoRow"}>
+              <InfoRowSymbol
+                css={infoRowSymbol}
+                outlined={outlined === "infoRowSymbol"}
+              >
+                {related}
+                <InfoRowDate
+                  css={infoRowDate}
+                  outlined={outlined === "infoRowDate"}
+                >
+                  {date}
+                </InfoRowDate>
+              </InfoRowSymbol>
+            </InfoRow>
 
-                        <AuthorRow>{source}</AuthorRow>
-                        <DescriptionRow css={descriptionRow} outlined={outlined==='descriptionRow'}>
-                            <p>{summary}</p>
-                        </DescriptionRow>
-                    </ItemWrapper>
-                </RightColumn>
-            </Row>
-        );
-    }
+            <AuthorRow>{source}</AuthorRow>
+            <DescriptionRow
+              css={descriptionRow}
+              outlined={outlined === "descriptionRow"}
+            >
+              <p>{summary}</p>
+            </DescriptionRow>
+          </ItemWrapper>
+        </RightColumn>
+      </Row>
+    );
+  }
 );
-
-
 
 export default PanelItem;

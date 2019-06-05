@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from "react";
+import React from "react";
 import styled from "styled-components";
 
 const Input = styled.input`
@@ -11,8 +11,8 @@ const Input = styled.input`
 `;
 
 const Label = styled.label`
-  margin-left:0.1rem;
-    margin-right: 1rem;
+  margin-left: 0.1rem;
+  margin-right: 1rem;
 `;
 /*import "./radioGroup.scss";
 
@@ -95,7 +95,7 @@ export default React.memo(({ onChange, name, value, options }) => {
   return (
     <div className="group">
       {options.map((o, i) => (
-        <React.Fragment>
+        <React.Fragment key={`r-${name}-${i}`}>
           <Input
             type="radio"
             name={name}

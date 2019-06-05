@@ -1,10 +1,13 @@
-import React, { useEffect } from "react";
+import React from "react";
 import styled from "styled-components";
 import moment from "moment";
 import getDefImage from "./defaultImages";
 import { outlined, StyledDiv } from "./utils";
 
-const Row = styled(StyledDiv).attrs({ className: "row" })`
+const Row = styled(StyledDiv).attrs({
+  className: "row",
+  ["data-tip"]: ({ showTooltip }) => (Boolean(showTooltip) ? showTooltip : "")
+})`
   display: flex;
   flex-direction: row;
   align-items: center;
@@ -81,6 +84,8 @@ const GridItem = React.memo(
   }) => {
     const [useDefaultImage, setUseDefaultImage] = React.useState(true);
     const {
+      showImg,
+      showTooltip,
       css: {
         row,
         imageWrapper,
@@ -93,27 +98,33 @@ const GridItem = React.memo(
     } = options;
     let date = moment(datetime);
     date = date.format("MMMM Do YYYY");
-    console.log("image", image, useDefaultImage);
+
     return (
-      <Row css={row} outlined={outlined === "row"}>
-        <ImgWrapper css={imageWrapper} outlined={outlined === "imageWrapper"}>
-          <a href={url} target="_blank">
-            <Image
-              css={cssImage}
-              outlined={outlined === "cssImage"}
-              src={image}
-              onLoad={e => {
-                console.log("===>", e.target.src);
-              }}
-              onError={e => {
-                if (useDefaultImage) {
-                  e.target.src = getDefImage(sector);
-                  setUseDefaultImage(false);
-                }
-              }}
-            />
-          </a>
-        </ImgWrapper>
+      <Row
+        css={row}
+        outlined={outlined === "row"}
+        showTooltip={showTooltip && summary}
+      >
+        {showImg && (
+          <ImgWrapper css={imageWrapper} outlined={outlined === "imageWrapper"}>
+            <a href={url} target="_blank">
+              <Image
+                css={cssImage}
+                outlined={outlined === "cssImage"}
+                src={image}
+                onLoad={e => {
+                  console.log("===>", e.target.src);
+                }}
+                onError={e => {
+                  if (useDefaultImage) {
+                    e.target.src = getDefImage(sector);
+                    setUseDefaultImage(false);
+                  }
+                }}
+              />
+            </a>
+          </ImgWrapper>
+        )}
         <InfoRowDate css={infoRowDate} outlined={outlined === "infoRowDate"}>
           {date}
         </InfoRowDate>

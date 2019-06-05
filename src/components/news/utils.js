@@ -1,9 +1,8 @@
 import styled from "styled-components";
 
 export const outlined = props => {
-
   return `
- ${props.outlined ?  "outline: #FA0 dotted 10px;z-index:1000" :''};
+ ${props.outlined ? "outline: #FA0 dotted 10px;z-index:1000" : ""};
   ${props.css}
 `;
 };

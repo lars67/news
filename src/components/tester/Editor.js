@@ -1,6 +1,7 @@
-import React, { useState, useEffect, useMemo } from "react";
+import React from "react";
 import styled from "styled-components";
 import RadioGroup from "./RadioGroup";
+import Switch from "react-switch";
 const Input = styled.input`
   display: block;
   width: 100%;
@@ -30,6 +31,14 @@ export default React.memo(({ onChange, name, value, editor }) => {
           options={editor.options}
           value={value}
           onChange={onChange}
+        />
+      );
+    case "showImg":
+    case "showTooltip":
+      return (
+        <Switch
+          onChange={value => onChange({ target: { name, value } })}
+          checked={value}
         />
       );
   }

@@ -2,11 +2,11 @@ import React, { useState, useCallback } from "react";
 import _ from "lodash";
 import News from "../../App";
 import styled from "styled-components";
-import Editor from './Editor';
+import Editor from "./Editor";
 
-const bkg ='#eee';
+const bkg = "#eee";
 
-const TesterWrapper= styled.div`
+const TesterWrapper = styled.div`
 background-color: ${bkg}
 padding-left: 10px;
 padding-right: 10px;
@@ -22,9 +22,8 @@ const Wrapper = styled.div`
   border: 1px solid #bbb;
 `;
 const Container = styled.div`
-
-  margin-right: 15px!important;
-  margin-left:10px!important;
+  margin-right: 15px !important;
+  margin-left: 10px !important;
 `;
 const Row = styled.div.attrs({
   className: ` row ${({ className }) => className}`
@@ -32,14 +31,15 @@ const Row = styled.div.attrs({
   border-bottom: 1px solid #eff2f7;
   margin: 15px;
 `;
-const Label = styled.div.attrs({ className: "col-lg-2" })`
+const Label = styled.div.attrs({ className: "col-lg-3" })`
   text-align: right;
   margin-top: 0;
   margin-bottom: 0;
   padding-top: 7px;
   text-transform: capitalize;
-  color: ${({outlined})=> { 
-      return Boolean(outlined) ? '#080' :'#797979' }}
+  color: ${({ outlined }) => {
+    return Boolean(outlined) ? "#080" : "#797979";
+  }};
 `;
 const Input = styled.input`
   display: block;
@@ -57,68 +57,130 @@ const Input = styled.input`
     box-shadow ease-in-out 0.15s;
   transition: border-color ease-in-out 0.15s, box-shadow ease-in-out 0.15s;
 `;
-
+const Result = styled.textarea`
+  width: 100%;
+  height: 200px;
+  margin-top: 10px;
+  white-space: pre-wrap;
+  background: transparent;
+  resize: none;
+  -webkit-user-select: text;
+  -moz-user-select: text;
+  -ms-user-select: text;
+  user-select: text;
+  letter-spacing: 1px;
+  font-size: 15px;
+  line-height: 19px;
+  color: #8a8a8a;
+  direction: ltr;
+`;
 const editors = {
-  view: {options: [{label:'Panel', value:'panel'}, {label:'Grid', value:'grid'}]}
+  view: {
+    options: [
+      { label: "Panel", value: "panel" },
+      { label: "Grid", value: "grid" }
+    ]
+  },
+  showImg: {},
+  showTooltip: {}
 };
+
+const getResult = options => {
+  const cssNode = options.css[options.view];
+
+  const css = Object.keys(cssNode)
+    .filter(k => Boolean(cssNode[k]))
+    .reduce(
+      (acc, k) => ({
+        ...acc,
+        [k]: cssNode[k]
+      }),
+      {}
+    );
+  const root = Object.keys(options)
+    .filter(k => k !== "css" &&  Boolean(options[k]))
+    .reduce(
+      (acc, k) => ({
+        ...acc,
+        [k]: options[k]
+      }),
+      {}
+    );
+  const opts=JSON.stringify ({ ...root, css: { [options.view]: css } });
+  return `
+    <div id="${options.id}"></div>
+    <script src="https://top.softcapital.com/xabs/xabs.js"></script>
+    <script>createXabComponent("News", "${options.id}", ${opts});</script>`
+ };
+
+const toLabel = s => s.split(/(?=[A-Z])/).join(" ");
 
 const Tester = ({ options: startOptions }) => {
   const [options, setOptions] = useState(startOptions);
-  const [outlined, setOutlined] = useState('')
+  const [outlined, setOutlined] = useState("");
 
   if (!options) {
     return null;
   }
 
   const handleChange = useCallback(
-    e => {
+    (e, e2) => {
+      const target = e.target ? e.target : e2.target;
       let newOptions = { ...options };
-      newOptions = _.set(newOptions, e.target.name, e.target.value);
+      newOptions = _.set(newOptions, target.name, target.value);
       setOptions(newOptions);
     },
     [options]
   );
   const handleOutlined = useCallback(
-      (key)=> {
-          if (key === outlined) {
+    key => {
+      if (key === outlined) {
+        setOutlined("");
+      } else {
+        setOutlined(key);
+      }
+    },
+    [outlined, setOutlined]
+  );
 
-              setOutlined('');
-          } else {
-              setOutlined(key)
-          }
-      }, [outlined, setOutlined]
-  )
-    console.log('Tester outlined', outlined);
   return (
     <TesterWrapper>
       <Wrapper>
         <Container className="row">
           <div className="col-lg-6">
-            <Row className="offset-lg-2">
+            <Row className="offset-lg-3">
               <b>Parameters</b>
             </Row>
             {Object.keys(options)
               .filter(k => k !== "css")
               .map(key => (
-                <Row>
-                  <Label>{key}</Label>
-                  <div className="col-lg-10">
-                    <Editor onChange={handleChange} name={key}  value={options[key]} editor={editors[key]}/>
+                <Row key={`par-${key}`}>
+                  <Label>{toLabel(key)}</Label>
+                  <div className="col-lg-9">
+                    <Editor
+                      onChange={handleChange}
+                      name={key}
+                      value={options[key]}
+                      editor={editors[key]}
+                    />
                   </div>
                 </Row>
               ))}
           </div>
-          <div
-            className="col-lg-6"
-         >
-            <Row className="offset-lg-2">
+          <div className="col-lg-6">
+            <Row className="offset-lg-3">
               <b>CSS</b>
             </Row>
 
             {Object.entries(options.css[options.view]).map(([key, option]) => (
               <Row key={key}>
-                <Label outlined={outlined === key} onClick={()=> handleOutlined(key)}>{key}</Label>
-                <div className="col-lg-10">
+                <Label
+                  outlined={outlined === key}
+                  onClick={() => handleOutlined(key)}
+                >
+                    {toLabel(key)}
+                </Label>
+                <div className="col-lg-9">
                   <Input
                     type="text"
                     onChange={handleChange}
@@ -130,6 +192,9 @@ const Tester = ({ options: startOptions }) => {
             ))}
           </div>
         </Container>
+        <div className="col-lg-10">
+          <Result readonly="readonly" value={getResult(options)}/>
+        </div>
       </Wrapper>
       <News options={options} outlined={outlined} />
     </TesterWrapper>
