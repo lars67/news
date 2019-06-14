@@ -71,6 +71,7 @@ const AuthorRow = styled.div`
 
 const GridItem = React.memo(
   ({
+      symbol,
     url,
     headline,
     related,
@@ -98,7 +99,7 @@ const GridItem = React.memo(
     } = options;
     let date = moment(datetime);
     date = date.format("MMMM Do YYYY");
-
+    const altText = `${symbol} ${headline}`
     return (
       <Row
         css={row}
@@ -112,6 +113,7 @@ const GridItem = React.memo(
                 css={cssImage}
                 outlined={outlined === "cssImage"}
                 src={image}
+                alt={altText}
                 onLoad={e => {
                   console.log("===>", e.target.src);
                 }}

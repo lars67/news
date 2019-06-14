@@ -128,6 +128,7 @@ const PanelItem = React.memo(
   ({
     url,
     headline,
+      symbol,
     related,
     datetime,
     image,
@@ -163,6 +164,7 @@ const PanelItem = React.memo(
     }, [showImg]);
     let date = moment(datetime);
     date = date.format("MMMM Do YYYY");
+    const altText = `${symbol} ${headline}`
     return (
       <Row css={row} outlined={outlined === "row"}>
         {showImg && (
@@ -180,6 +182,7 @@ const PanelItem = React.memo(
                   css={cssImage}
                   outlined={outlined === "cssImage"}
                   src={image}
+                  alt={altText}
                   onLoad={e => {
                     console.log("===>", e.target.src);
                   }}

@@ -83,6 +83,7 @@ const News = React.memo(({ company: { sector }, options, outlined = "" }) => {
               key={`news-${i}-${d.datetime}`}
               {...d}
               sector={{ sector }}
+              symbol={symbol}
             />
           ) : (
             <GridItem
@@ -91,6 +92,7 @@ const News = React.memo(({ company: { sector }, options, outlined = "" }) => {
               key={`news-${i}-${d.datetime}`}
               {...d}
               sector={{ sector }}
+              symbol={symbol}
             />
           )
         )

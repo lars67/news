@@ -196,7 +196,7 @@ const Tester = ({ options: startOptions }) => {
           <Result readonly="readonly" value={getResult(options)}/>
         </div>
       </Wrapper>
-      <News options={options} outlined={outlined} />
+      <News options={options} outlined={outlined} symbol={options.symbol} />
     </TesterWrapper>
   );
 };
