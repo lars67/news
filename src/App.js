@@ -1,11 +1,10 @@
 import React, { useState, useEffect } from "react";
-import { getParameterByName } from "./utils";
+import { getQuerySearch } from "./utils";
 import Content from "./components/news";
 import _ from "lodash";
 import styled from "styled-components";
 import useIEXFetch from "./services/iex/useIEXFetch";
-import "./assets/bootstrap.css";
-import "./assets/bootstrap-grid.css";
+
 import loadingImg from "./assets/loading.gif";
 
 const Loading = styled.div`
@@ -18,10 +17,9 @@ const Loading = styled.div`
 
 function App({ options, ...other }) {
   const [symbol, setSymbol] = useState(
-    (
-      getParameterByName("symbol") || _.get(options, ["symbol"], "INTC")
-    ).toUpperCase()
+    (getQuerySearch() || _.get(options, ["symbol"], "INTC")).toUpperCase()
   );
+
   const { data: company, setQuery, loading } = useIEXFetch(
     "company",
     { symbol },

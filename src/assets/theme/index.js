@@ -15,10 +15,7 @@ const utils = {
   getBkgColor: isActive =>
     isActive ? variables.bkg.selected : variables.bkg.color,
   iif: (trueValue, falseValue, valueName) => props =>
-      props[valueName] ? trueValue : falseValue,
-
-
-
+    props[valueName] ? trueValue : falseValue
 };
 
 export default { ...variables, ...utils };

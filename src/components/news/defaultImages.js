@@ -1,6 +1,6 @@
 export const images = {
   "Commercial Services": 36,
-  "Communications": 40,
+  Communications: 40,
   "Consumer Services": 44,
   "Consumer cyclicals": 11,
   "Consumer defensive": 12,
@@ -9,24 +9,23 @@ export const images = {
   "Distribution Services": 24,
   "Electronic Technology": 23,
   "Energy Minerals": 39,
-  "Finance": 66,
+  Finance: 66,
   "Health Services": 45,
   "Health Technology": 63,
- // "Miscellanous": 0,
+  // "Miscellanous": 0,
   "Non-Energy Minerals": 40,
   "Process Industries": 82,
   "Producer Manufacturing": 37,
   "Retail Trade": 69,
   "Technology Services": 39,
-  "Transportation": 90,
-  "Utilities": 38
+  Transportation: 90,
+  Utilities: 38
 };
-const commonKey = 'Finance';
+const commonKey = "Finance";
 
-
-export default function getDefImage({sector}) {
+export default function getDefImage({ sector }) {
   const key = images[sector] ? sector : commonKey;
-  let index = Math.round(Math.random()*(images[key]-0.5));
+  let index = Math.round(Math.random() * (images[key] - 0.5));
 
   return `https://top.softcapital.com/xabs/images/sectors/${key}/${index}.jpg`;
 }

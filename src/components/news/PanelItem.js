@@ -5,20 +5,18 @@ import getDefImage from "./defaultImages";
 import { outlined, StyledDiv } from "./utils";
 
 const Row = styled(StyledDiv).attrs({ className: "row" })`
+  display: flex;
   ${outlined}
 `;
 
 const LeftColumn = styled(StyledDiv).attrs({
-  className: "col-lg-4 col-sm-12",
   ["data-tip"]: ({ showTooltip }) => (Boolean(showTooltip) ? showTooltip : "")
 })`
-  ${outlined}
+  width: ${({ showImg }) => (showImg ? "34%" : "100%")} ${outlined};
 `;
 
-const RightColumn = styled(StyledDiv).attrs({
-  className: ({ showImg }) => (showImg ? "col-lg-8" : "col-lg-12")
-})`
-  ${outlined}
+const RightColumn = styled(StyledDiv).attrs({})`
+  width: ${({ showImg }) => (showImg ? "66%" : "100%")} ${outlined};
 `;
 
 const ItemWrapper = styled.div`
@@ -128,7 +126,7 @@ const PanelItem = React.memo(
   ({
     url,
     headline,
-      symbol,
+    symbol,
     related,
     datetime,
     image,
@@ -155,6 +153,7 @@ const PanelItem = React.memo(
           infoRow,
           infoRowSymbol,
           infoRowDate,
+          authorRow,
           descriptionRow
         }
       }
@@ -164,7 +163,7 @@ const PanelItem = React.memo(
     }, [showImg]);
     let date = moment(datetime);
     date = date.format("MMMM Do YYYY");
-    const altText = `${symbol} ${headline}`
+    const altText = `${symbol} ${headline}`;
     return (
       <Row css={row} outlined={outlined === "row"}>
         {showImg && (
@@ -172,6 +171,7 @@ const PanelItem = React.memo(
             css={leftColumn}
             outlined={outlined === "leftColumn"}
             showTooltip={showTooltip && summary}
+            showImg={showImg}
           >
             <ImgWrapper
               css={imageWrapper}
@@ -228,7 +228,9 @@ const PanelItem = React.memo(
               </InfoRowSymbol>
             </InfoRow>
 
-            <AuthorRow>{source}</AuthorRow>
+            <AuthorRow css={authorRow} outlined={outlined === "authorRow"}>
+              {source}
+            </AuthorRow>
             <DescriptionRow
               css={descriptionRow}
               outlined={outlined === "descriptionRow"}

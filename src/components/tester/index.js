@@ -3,7 +3,8 @@ import _ from "lodash";
 import News from "../../App";
 import styled from "styled-components";
 import Editor from "./Editor";
-
+import "../../assets/bootstrap.css";
+import "../../assets/bootstrap-grid.css";
 const bkg = "#eee";
 
 const TesterWrapper = styled.div`
@@ -98,7 +99,7 @@ const getResult = options => {
       {}
     );
   const root = Object.keys(options)
-    .filter(k => k !== "css" &&  Boolean(options[k]))
+    .filter(k => k !== "css" && Boolean(options[k]))
     .reduce(
       (acc, k) => ({
         ...acc,
@@ -106,12 +107,12 @@ const getResult = options => {
       }),
       {}
     );
-  const opts=JSON.stringify ({ ...root, css: { [options.view]: css } });
+  const opts = JSON.stringify({ ...root, css: { [options.view]: css } });
   return `
     <div id="${options.id}"></div>
     <script src="https://top.softcapital.com/xabs/xabs.js"></script>
-    <script>createXabComponent("News", "${options.id}", ${opts});</script>`
- };
+    <script>createXabComponent("News", "${options.id}", ${opts});</script>`;
+};
 
 const toLabel = s => s.split(/(?=[A-Z])/).join(" ");
 
@@ -178,7 +179,7 @@ const Tester = ({ options: startOptions }) => {
                   outlined={outlined === key}
                   onClick={() => handleOutlined(key)}
                 >
-                    {toLabel(key)}
+                  {toLabel(key)}
                 </Label>
                 <div className="col-lg-9">
                   <Input
@@ -193,7 +194,7 @@ const Tester = ({ options: startOptions }) => {
           </div>
         </Container>
         <div className="col-lg-10">
-          <Result readonly="readonly" value={getResult(options)}/>
+          <Result readonly="readonly" value={getResult(options)} />
         </div>
       </Wrapper>
       <News options={options} outlined={outlined} symbol={options.symbol} />

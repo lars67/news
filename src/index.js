@@ -1,17 +1,17 @@
 import React from "react";
 import ReactDOM from "react-dom";
 import App from "./App";
-import Tester from "./components/tester";
+//import Tester from "./components/tester";
 import * as serviceWorker from "./serviceWorker";
-
+const Tester = () => null;
 const options = {
-  symbol:'AAPL',
+  symbol: "AAPL",
   view: "panel",
   title: "News",
   showNews: 1,
   showImg: true,
   showTooltip: true,
-  id : "xabnews",
+  id: "xabnews",
   css: {
     panel: {
       wrapper: "",
@@ -19,7 +19,7 @@ const options = {
       row: "",
       leftColumn: "",
       imageWrapper: "",
-      image: "border:1px #F08 solid",
+      image: "",
       rightColumn: "",
       itemWrapper: "",
       itemTitle: "color:red",
@@ -27,7 +27,8 @@ const options = {
       infoRow: "",
       infoRowSymbol: "",
       infoRowDate: "",
-      descriptionRow: "color:blue"
+      authorRow: "",
+      descriptionRow: ""
     },
     grid: {
       wrapper: "",
@@ -63,7 +64,7 @@ if (!process.env.NODE_ENV || process.env.NODE_ENV === "development") {
   } else {
     window.xabNews = function(elm, options) {
       ReactDOM.render(
-          <App options={options} />,
+        <App options={options} />,
         elm || document.getElementById("xabnews")
       );
     };

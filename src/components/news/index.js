@@ -32,79 +32,80 @@ const Wrapper = styled.div`
   ${outlined}
 `;
 
-const News = React.memo(({ company: { sector }, options, outlined = "" }) => {
-  const {
-    symbol,
-    title,
-    view,
-    css: { wrapper }
-  } = options;
+const News = React.memo(
+  ({ company: { sector }, symbol, options, outlined = "" }) => {
+    const {
+      title,
+      view,
+      css: { wrapper }
+    } = options;
 
-  const { data, setSymbol, loading } = useIEXEventSource(
-    "news",
-    symbol,
-    item => item,
-    [symbol]
-  );
+    const { data, setSymbol, loading } = useIEXEventSource(
+      "news",
+      symbol,
+      item => item,
+      [symbol]
+    );
 
-  useEffect(() => {
-    setSymbol(symbol);
-  }, [symbol]);
+    useEffect(() => {
+      setSymbol(symbol);
+    }, [symbol]);
 
-  let actualData = [...data].reverse();
-  if (options.showNews) {
-    actualData.splice(options.showNews);
-  }
+    let actualData = [...data].reverse();
+    if (options.showNews) {
+      actualData.splice(options.showNews);
+    }
 
-  useLayoutEffect(() => {
-    ReactTooltip && ReactTooltip.rebuild();
-  });
+    useLayoutEffect(() => {
+      ReactTooltip && ReactTooltip.rebuild();
+    });
 
-  return (
-    <Wrapper css={wrapper} outlined={outlined === "wrapper"}>
-      {title && (
-        <Title
-          css={options.css[view || "panel"].title}
-          outlined={outlined === "title"}
-        >
-          {title}
-        </Title>
-      )}
-      {loading ? (
-        <Loading>
-          <img src={loadingImg} alt={"Loading"} />
-        </Loading>
-      ) : (
-        actualData.map((d, i) =>
-          options.view === "panel" ? (
-            <PanelItem
-              outlined={outlined}
-              options={options}
-              key={`news-${i}-${d.datetime}`}
-              {...d}
-              sector={{ sector }}
-              symbol={symbol}
-            />
-          ) : (
-            <GridItem
-              options={options}
-              outlined={outlined}
-              key={`news-${i}-${d.datetime}`}
-              {...d}
-              sector={{ sector }}
-              symbol={symbol}
-            />
+    return (
+      <Wrapper css={wrapper} outlined={outlined === "wrapper"}>
+        {title && (
+          <Title
+            css={options.css[view || "panel"].title}
+            outlined={outlined === "title"}
+          >
+            {title}
+          </Title>
+        )}
+        {loading ? (
+          <Loading>
+            <img src={loadingImg} alt={"Loading"} />
+          </Loading>
+        ) : (
+          actualData.map((d, i) =>
+            options.view === "panel" ? (
+              <PanelItem
+                outlined={outlined}
+                options={options}
+                key={`news-${i}-${d.datetime}`}
+                {...d}
+                sector={{ sector }}
+                symbol={symbol}
+              />
+            ) : (
+              <GridItem
+                options={options}
+                outlined={outlined}
+                key={`news-${i}-${d.datetime}`}
+                {...d}
+                sector={{ sector }}
+                symbol={symbol}
+              />
+            )
           )
-        )
-      )}
+        )}
 
-      <ReactTooltip
-        getContent={dataTip =>
-          dataTip ? <div style={{ width: "500px" }}>{dataTip}</div> : null
-        }
-      />
-    </Wrapper>
-  );
-});
+        <ReactTooltip
+          getContent={dataTip =>
+            dataTip ? <div style={{ width: "500px" }}>{dataTip}</div> : null
+          }
+        />
+      </Wrapper>
+    );
+  }
+);
 
 export default News;

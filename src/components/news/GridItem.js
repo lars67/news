@@ -5,7 +5,6 @@ import getDefImage from "./defaultImages";
 import { outlined, StyledDiv } from "./utils";
 
 const Row = styled(StyledDiv).attrs({
-  className: "row",
   ["data-tip"]: ({ showTooltip }) => (Boolean(showTooltip) ? showTooltip : "")
 })`
   display: flex;
@@ -71,7 +70,7 @@ const AuthorRow = styled.div`
 
 const GridItem = React.memo(
   ({
-      symbol,
+    symbol,
     url,
     headline,
     related,
@@ -99,7 +98,7 @@ const GridItem = React.memo(
     } = options;
     let date = moment(datetime);
     date = date.format("MMMM Do YYYY");
-    const altText = `${symbol} ${headline}`
+    const altText = `${symbol} ${headline}`;
     return (
       <Row
         css={row}
