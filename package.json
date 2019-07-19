@@ -2,8 +2,6 @@
   "name": "xabnews",
   "version": "0.1.0",
   "private": true,
-  "config" : { "home" : "/xabnews" },
-  "homepage": "https://top.softcapital.com/xabnews",
   "dependencies": {
     "@babel/core": "7.1.0",
     "@fortawesome/fontawesome-svg-core": "^1.2.18",
@@ -75,8 +73,8 @@
   "scripts": {
     "start-tester": "REACT_APP_TESTER=true node scripts/start.js",
     "start": "node scripts/start.js",
-    "build": " node scripts/build.js",
-    "build-tester": "REACT_APP_TESTER=true node scripts/build.js"
+    "build": "XAB_TARGET=news XAB_INDEX=index node scripts/build.js",
+    "build-tester": "REACT_APP_TESTER=true  XAB_TARGET=xabnews XAB_INDEX=indexTester node scripts/build.js"
   },
   "eslintConfig": {
     "extends": "react-app"

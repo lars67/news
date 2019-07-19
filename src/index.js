@@ -1,9 +1,9 @@
 import React from "react";
 import ReactDOM from "react-dom";
 import App from "./App";
-//import Tester from "./components/tester";
+
 import * as serviceWorker from "./serviceWorker";
-const Tester = () => null;
+
 const options = {
   symbol: "AAPL",
   view: "panel",
@@ -43,32 +43,19 @@ const options = {
   }
 };
 if (!process.env.NODE_ENV || process.env.NODE_ENV === "development") {
-  if (process.env.REACT_APP_TESTER) {
-    ReactDOM.render(
-      <Tester options={options} />,
-      document.getElementById("xabnews")
-    );
-  } else {
-    ReactDOM.render(
-      <App options={options} />,
-      document.getElementById("xabnews")
-    );
-  }
+  ReactDOM.render(
+    <App options={options} />,
+    document.getElementById("xabnews")
+  );
 } else {
   // production code
-  if (process.env.REACT_APP_TESTER) {
+
+  window.xabNews = function(elm, options) {
     ReactDOM.render(
-      <Tester options={options} />,
-      document.getElementById("xabnews")
+      <App options={options} />,
+      elm || document.getElementById("xabnews")
     );
-  } else {
-    window.xabNews = function(elm, options) {
-      ReactDOM.render(
-        <App options={options} />,
-        elm || document.getElementById("xabnews")
-      );
-    };
-  }
+  };
 }
 
 //ReactDOM.render(<App />, document.getElementById('xabchart'));
