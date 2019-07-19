@@ -71,10 +71,10 @@
     "workbox-webpack-plugin": "3.6.3"
   },
   "scripts": {
-    "start-tester": "REACT_APP_TESTER=true node scripts/start.js",
+    "start-tester": "XAB_INDEX=indexTester  node scripts/start.js",
     "start": "node scripts/start.js",
-    "build": "XAB_TARGET=news XAB_INDEX=index node scripts/build.js",
-    "build-tester": "REACT_APP_TESTER=true  XAB_TARGET=xabnews XAB_INDEX=indexTester node scripts/build.js"
+    "build": "PUBLIC_URL=/news XAB_TARGET=news XAB_INDEX=index node scripts/build.js",
+    "build-tester": "PUBLIC_URL=/xabnews XAB_TARGET=xabnews XAB_INDEX=indexTester node scripts/build.js"
   },
   "eslintConfig": {
     "extends": "react-app"
