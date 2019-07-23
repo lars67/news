@@ -13,4 +13,7 @@ export const toQueryString = query =>
     .map(([key, val]) => `${key}=${encodeURI(val)}`)
     .join("&");
 
-export const getQuerySearch = () => window.location.search.slice(1);
+export const getQuerySearch = () => {
+  const url = window.location.search.slice(1);
+  return url.length >0 && url.length<12 && url.indexOf('=')<0 ? url : '';
+}
