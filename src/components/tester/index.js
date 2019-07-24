@@ -111,7 +111,7 @@ const getResult = options => {
   const opts = JSON.stringify({ ...root, css: { [options.view]: css } });
   return `
     <div id="${options.id}"></div>
-    <script src="${config.xabsUrl}/xabs.js"></script>
+    <script src="${config.iex.xabsUrl}/xabs.js"></script>
     <script>createXabComponent("News", "${options.id}", ${opts});</script>`;
 };
 
