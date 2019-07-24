@@ -28,7 +28,7 @@ pipelines:
                 - echo "Build News widget"
                 - npm install
                 - unset CI 
-                - npm run build-tester
+                - npm run build
                 - find ./build -type f -iname \*.map -delete
                 - ls -al
                 - pipe: atlassian/ftp-deploy:0.2.0
