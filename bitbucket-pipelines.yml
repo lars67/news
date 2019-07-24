@@ -1,0 +1,22 @@
+image: node:10.15.3
+pipelines:
+  branches:
+    master:
+      - step:   
+          caches:
+            - node
+          deployment: production
+          script:
+          - echo "Build News tool"
+          - npm install
+          - unset CI 
+          - ls -al
+          - npm run build-tester
+          - ls -al
+          - pipe: atlassian/ftp-deploy:0.2.0
+            variables:
+             USER: 'xab.dk1'
+             PASSWORD: 'Dino45Dyno'
+             SERVER: 'linux277.unoeuro.com'
+             REMOTE_PATH: '/public_html/xabstools/news'
+             LOCAL_PATH: './build'
