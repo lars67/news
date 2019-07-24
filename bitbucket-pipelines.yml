@@ -10,8 +10,9 @@ pipelines:
           - echo "Build News tool"
           - npm install
           - unset CI 
-          - ls -al
           - npm run build-tester
+          - ls -al
+          - find ./build -type f -iname \*.map -delete
           - ls -al
           - pipe: atlassian/ftp-deploy:0.2.0
             variables:
@@ -27,8 +28,8 @@ pipelines:
                 - echo "Build News widget"
                 - npm install
                 - unset CI 
-                - ls -al
                 - npm run build-tester
+                - find ./build -type f -iname \*.map -delete
                 - ls -al
                 - pipe: atlassian/ftp-deploy:0.2.0
                   variables:
