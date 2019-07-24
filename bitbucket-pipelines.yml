@@ -10,6 +10,7 @@ pipelines:
           - echo "Build News tool"
           - npm install
           - unset CI 
+          - ls -al
           - npm run build-tester
           - ls -al
           - pipe: atlassian/ftp-deploy:0.2.0
