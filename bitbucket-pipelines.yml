@@ -7,8 +7,10 @@ pipelines:
             - node
           deployment: production
           script:
-          - echo "Build News tool"
-          - sed "s_https://top.softcapital.com/xabs/_/https://xab.dk/xabs/_" "./src/config.js"
+          - echo "Build News tool on xab.dk"
+          - cat "./src/config.js"
+          - sed -i s_https://top.softcapital.com/xabs_https://xab.dk/xabs_ "./src/config.js"
+          - cat "./src/config.js"
           - npm install
           - unset CI 
           - npm run build-tester
