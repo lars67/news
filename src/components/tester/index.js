@@ -1,6 +1,7 @@
 import React, { useState, useCallback } from "react";
 import _ from "lodash";
 import News from "../../App";
+import config from '../../config';
 import styled from "styled-components";
 import Editor from "./Editor";
 import "../../assets/bootstrap.css";
@@ -110,7 +111,7 @@ const getResult = options => {
   const opts = JSON.stringify({ ...root, css: { [options.view]: css } });
   return `
     <div id="${options.id}"></div>
-    <script src="https://top.softcapital.com/xabs/xabs.js"></script>
+    <script src="${config.xabsUrl}/xabs.js"></script>
     <script>createXabComponent("News", "${options.id}", ${opts});</script>`;
 };
 

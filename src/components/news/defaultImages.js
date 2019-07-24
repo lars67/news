@@ -1,3 +1,4 @@
+import config from '../../config';
 export const images = {
   "Commercial Services": 36,
   Communications: 40,
@@ -27,5 +28,5 @@ export default function getDefImage({ sector }) {
   const key = images[sector] ? sector : commonKey;
   let index = Math.round(Math.random() * (images[key] - 0.5));
 
-  return `https://top.softcapital.com/xabs/images/sectors/${key}/${index}.jpg`;
+  return `${config.xabsUrl}/images/sectors/${key}/${index}.jpg`;
 }
