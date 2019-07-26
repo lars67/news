@@ -1,8 +1,9 @@
 import React from "react";
 import ReactDOM from "react-dom";
-import App from "./App";
+
 import Tester from "./components/tester";
 import * as serviceWorker from "./serviceWorker";
+import IsAllowed from "./services/iex/IsAllowed";
 
 const options = {
   symbol: "AAPL",
@@ -44,12 +45,16 @@ const options = {
 };
 if (!process.env.NODE_ENV || process.env.NODE_ENV === "development") {
   ReactDOM.render(
-    <Tester options={options} />,
+    <IsAllowed>
+      <Tester options={options} />
+    </IsAllowed>,
     document.getElementById("xabnews")
   );
 } else {
   ReactDOM.render(
-    <Tester options={options} />,
+    <IsAllowed>
+      <Tester options={options} />
+    </IsAllowed>,
     document.getElementById("xabnews")
   );
 }

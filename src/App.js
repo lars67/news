@@ -4,6 +4,7 @@ import Content from "./components/news";
 import _ from "lodash";
 import styled from "styled-components";
 import useIEXFetch from "./services/iex/useIEXFetch";
+import IsAllowed from "./services/iex/IsAllowed";
 
 import loadingImg from "./assets/loading.gif";
 
@@ -16,7 +17,7 @@ const Loading = styled.div`
 `;
 
 function App({ options, ...other }) {
-  const [symbol, setSymbol] = useState(
+  const [symbol] = useState(
     (getQuerySearch() || _.get(options, ["symbol"], "INTC")).toUpperCase()
   );
 
@@ -39,4 +40,10 @@ function App({ options, ...other }) {
   );
 }
 
-export default App;
+const AllowedApp = props => (
+  <IsAllowed>
+    <App {...props} />
+  </IsAllowed>
+);
+
+export default AllowedApp;

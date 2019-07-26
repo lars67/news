@@ -1,9 +1,25 @@
 import React, { useState, useCallback } from "react";
 import _ from "lodash";
 import News from "../../App";
-import config from '../../config';
+import config from "../../config";
 import styled from "styled-components";
 import Editor from "./Editor";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faTools } from "@fortawesome/free-solid-svg-icons";
+import { faPalette } from "@fortawesome/free-solid-svg-icons";
+import { faTable } from "@fortawesome/free-solid-svg-icons";
+import { faPen, faFont, faChartArea } from "@fortawesome/free-solid-svg-icons";
+import { Tab, Tabs, TabList, TabPanel } from "react-tabs";
+import CodeEditor from "react-simple-code-editor";
+import { highlight, languages } from "prismjs/components/prism-core";
+
+import "prismjs/components/prism-clike";
+import "prismjs/components/prism-markup";
+import "prismjs/components/prism-javascript";
+import "prismjs/components/prism-css";
+import "prismjs/themes/prism.css";
+
+import "react-tabs/style/react-tabs.css";
 import "../../assets/bootstrap.css";
 import "../../assets/bootstrap-grid.css";
 const bkg = "#eee";
@@ -149,54 +165,78 @@ const Tester = ({ options: startOptions }) => {
     <TesterWrapper>
       <Wrapper>
         <Container className="row">
-          <div className="col-lg-6">
-            <Row className="offset-lg-3">
-              <b>Parameters</b>
-            </Row>
-            {Object.keys(options)
-              .filter(k => k !== "css")
-              .map(key => (
-                <Row key={`par-${key}`}>
-                  <Label>{toLabel(key)}</Label>
-                  <div className="col-lg-9">
-                    <Editor
-                      onChange={handleChange}
-                      name={key}
-                      value={options[key]}
-                      editor={editors[key]}
-                    />
-                  </div>
-                </Row>
-              ))}
-          </div>
-          <div className="col-lg-6">
-            <Row className="offset-lg-3">
-              <b>CSS</b>
-            </Row>
-
-            {Object.entries(options.css[options.view]).map(([key, option]) => (
-              <Row key={key}>
-                <Label
-                  outlined={outlined === key}
-                  onClick={() => handleOutlined(key)}
-                >
-                  {toLabel(key)}
-                </Label>
-                <div className="col-lg-9">
-                  <Input
-                    type="text"
-                    onChange={handleChange}
-                    name={`css.${options.view}.${key}`}
-                    value={option}
-                  />
-                </div>
-              </Row>
-            ))}
+          <div className="col-lg-12">
+            <Tabs>
+              <TabList>
+                <Tab>
+                  <FontAwesomeIcon icon={faTools} />
+                  {" Parameters"}
+                </Tab>
+                <Tab>
+                  <FontAwesomeIcon icon={faPen} />
+                  {" CSS"}
+                </Tab>
+                <Tab>
+                  <FontAwesomeIcon icon={faTable} />
+                  {"  Result"}
+                </Tab>
+              </TabList>
+              <TabPanel>
+                {Object.keys(options)
+                  .filter(k => k !== "css")
+                  .map(key => (
+                    <Row key={`par-${key}`}>
+                      <Label>{toLabel(key)}</Label>
+                      <div className="col-lg-9">
+                        <Editor
+                          onChange={handleChange}
+                          name={key}
+                          value={options[key]}
+                          editor={editors[key]}
+                        />
+                      </div>
+                    </Row>
+                  ))}
+              </TabPanel>
+              <TabPanel>
+                {Object.entries(options.css[options.view]).map(
+                  ([key, option]) => (
+                    <Row key={key}>
+                      <Label
+                        outlined={outlined === key}
+                        onClick={() => handleOutlined(key)}
+                      >
+                        {toLabel(key)}
+                      </Label>
+                      <div className="col-lg-9">
+                        <Input
+                          type="text"
+                          onChange={handleChange}
+                          name={`css.${options.view}.${key}`}
+                          value={option}
+                        />
+                      </div>
+                    </Row>
+                  )
+                )}
+              </TabPanel>
+              <TabPanel>
+                <CodeEditor
+                  value={getResult(options)}
+                  highlight={code =>
+                    highlight(code, languages.markup, "markup")
+                  }
+                  padding={5}
+                  style={{
+                    fontFamily: '"Fira code", "Fira Mono", monospace',
+                    fontSize: 13,
+                    border: "1px solid #bbb"
+                  }}
+                />
+              </TabPanel>
+            </Tabs>
           </div>
         </Container>
-        <div className="col-lg-10">
-          <Result readonly="readonly" value={getResult(options)} />
-        </div>
       </Wrapper>
       <News options={options} outlined={outlined} symbol={options.symbol} />
     </TesterWrapper>
