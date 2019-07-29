@@ -28,5 +28,5 @@ export default function getDefImage({ sector }) {
   const key = images[sector] ? sector : commonKey;
   let index = Math.round(Math.random() * (images[key] - 0.5));
 
-  return `${config.xabsUrl}/images/sectors/${key}/${index}.jpg`;
+  return `${config.widgetUrl}/images/sectors/${key}/${index}.jpg`;
 }

@@ -4,6 +4,7 @@ import ReactDOM from "react-dom";
 import Tester from "./components/tester";
 import * as serviceWorker from "./serviceWorker";
 import IsAllowed from "./services/iex/IsAllowed";
+const widgetId = 'widget-news';
 
 const options = {
   symbol: "AAPL",
@@ -12,7 +13,7 @@ const options = {
   showNews: 1,
   showImg: true,
   showTooltip: true,
-  id: "xabnews",
+  id: widgetId,
   css: {
     panel: {
       wrapper: "",
@@ -48,20 +49,16 @@ if (!process.env.NODE_ENV || process.env.NODE_ENV === "development") {
     <IsAllowed>
       <Tester options={options} />
     </IsAllowed>,
-    document.getElementById("xabnews")
+    document.getElementById(widgetId)
   );
 } else {
   ReactDOM.render(
     <IsAllowed>
       <Tester options={options} />
     </IsAllowed>,
-    document.getElementById("xabnews")
+    document.getElementById(widgetId)
   );
 }
 
-//ReactDOM.render(<App />, document.getElementById('xabchart'));
 
-// If you want your app to work offline and load faster, you can change
-// unregister() to register() below. Note this comes with some pitfalls.
-// Learn more about service workers: https://bit.ly/CRA-PWA
 serviceWorker.unregister();

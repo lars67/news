@@ -4,19 +4,19 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="theme-color" content="#000000" />
-    <title>Test Xab News</title>
+    <title>Widget News</title>
 
   </head>
   <body>
-    <div id="xabnews"></div>
+    <div id="widget-news"></div>
     <script>
         var head = document.getElementsByTagName("head")[0];
         var style = document.createElement("link");
-        style.href = "https://top.softcapital.com/xabnews/news/bundle.css";
+        style.href = "%REACT_APP_SITE_URL%%REACT_APP_PUBLIC_URL%/news/bundle.css";
         style.type = "text/css";
         style.rel = "stylesheet";
         head.append(style);
     </script>
-    <script src="https://top.softcapital.com/xabnews/news/bundle.js"></script>
+    <script src=">%REACT_APP_BUILDER_URL%%REACT_APP_PUBLIC_URL%/news/bundle.js"></script>
   </body>
 </html>

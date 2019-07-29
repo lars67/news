@@ -74,10 +74,12 @@
     "workbox-webpack-plugin": "3.6.3"
   },
   "scripts": {
-    "start-tester": "XAB_INDEX=indexTester  node scripts/start.js",
-    "start": "node scripts/start.js",
-    "build": "PUBLIC_URL=/news XAB_TARGET=news XAB_INDEX=index node scripts/build.js",
-    "build-tester": "PUBLIC_URL=/xabnews XAB_TARGET=xabnews XAB_INDEX=indexTester node scripts/build.js"
+    "start-tester": "REACT_APP_SITE_URL=https://top.softcapital.com XAB_INDEX=indexTester  node scripts/start.js",
+    "start": "REACT_APP_SITE_URL=https://top.softcapital.com node scripts/start.js",
+    "build": "REACT_APP_SITE_URL=https://softcapital.com PUBLIC_URL=/news XAB_TARGET=news XAB_INDEX=index node scripts/build.js",
+    "build-tester": "REACT_APP_SITE_URL=https://softcapital.com PUBLIC_URL=/builder-news XAB_TARGET=builder-news XAB_INDEX=indexTester node scripts/build.js",
+    "build-top": "REACT_APP_SITE_URL=https://top.softcapital.com PUBLIC_URL=/news XAB_TARGET=news XAB_INDEX=index node scripts/build.js",
+    "build-top-tester": "REACT_APP_SITE_URL=https://top.softcapital.com PUBLIC_URL=/builder-news XAB_TARGET=builder-news XAB_INDEX=indexTester node scripts/build.js"
   },
   "eslintConfig": {
     "extends": "react-app"

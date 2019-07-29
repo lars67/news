@@ -35,7 +35,7 @@ const Wrapper = styled.div`
   background: ${bkg};
   font-family: "Lato", sans-serif;
   margin-bottom: 10px;
-  max-height: 300px;
+  height: 350px;
   overflow-y: scroll;
   border: 1px solid #bbb;
 `;
@@ -127,8 +127,8 @@ const getResult = options => {
   const opts = JSON.stringify({ ...root, css: { [options.view]: css } });
   return `
     <div id="${options.id}"></div>
-    <script src="${config.iex.xabsUrl}/xabs.js"></script>
-    <script>createXabComponent("News", "${options.id}", ${opts});</script>`;
+    <script src="${config.iex.widgetUrl}/widget.js"></script>
+    <script>createSoftCapitalWidget("News", "${options.id}", ${opts});</script>`;
 };
 
 const toLabel = s => s.split(/(?=[A-Z])/).join(" ");
@@ -163,6 +163,7 @@ const Tester = ({ options: startOptions }) => {
 
   return (
     <TesterWrapper>
+        <h2>News Widget builder </h2>
       <Wrapper>
         <Container className="row">
           <div className="col-lg-12">
