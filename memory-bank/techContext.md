@@ -10,7 +10,7 @@
     *   `styled-components` (v4.2.0)
     *   Standard CSS (`.css` files, `css-loader`)
     *   SCSS (`.scss` files, `sass`, `sass-loader`)
-*   **API:** Data is fetched via a proxy server. The proxy URL is configured via the `REACT_APP_PROXY_URL` environment variable (defined in `.env` file) and read in `src/config.js`. The default fallback is `https://top.softcapital.com:5065`. While internal code references "IEX", the actual upstream data source used by the proxy is not determined by this frontend code.
+*   **API:** Data is fetched via a proxy server. The proxy URL is configured via the `REACT_APP_PROXY_URL` environment variable (defined in `.env` file) and read in `src/config.js`. The intended/tested URL is `https://top1.softcapital.com` (as of 2025-04-12). The fallback in `src/config.js` is `https://top.softcapital.com:5065`. While internal code references "IEX", the actual upstream data source used by the proxy is not determined by this frontend code.
 *   **State Management:** Primarily React Hooks (`useState`, `useEffect`). No dedicated state management library (like Redux or Zustand) identified yet.
 
 ## 2. Development Environment
@@ -35,5 +35,5 @@
 ## 4. Technical Constraints
 
 *   Built upon Create React App, inheriting its structure and build configurations unless ejected (which hasn't happened according to `README.md`).
-*   Relies on the availability and specific endpoints of the configured proxy server (via `REACT_APP_PROXY_URL`). The underlying data source dependency (e.g., IEX, Yahoo) is managed by the proxy.
+*   Relies on the availability and specific endpoints of the configured proxy server (via `REACT_APP_PROXY_URL`, intended to be `https://top1.softcapital.com`). The underlying data source dependency (e.g., IEX, Yahoo) is managed by the proxy.
 *   Browser compatibility defined in `package.json` (`browserslist`).
