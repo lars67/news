@@ -6,7 +6,7 @@ import * as serviceWorker from "./serviceWorker";
 const widgetId = 'widget-news';
 
 const options = {
-  symbol: "AAPL",
+  symbol: "MSFT",
   view: "panel",
   title: "News",
   showNews: 1,
@@ -44,9 +44,25 @@ const options = {
   }
 };
 if (!process.env.NODE_ENV || process.env.NODE_ENV === "development") {
+  // Render MSFT widget
   ReactDOM.render(
     <App options={options} />,
     document.getElementById(widgetId)
+  );
+
+  // Render AAPL widget
+  const widgetIdAAPL = 'widget-news-aapl';
+  const optionsAAPL = {
+    ...options, // Start with base options
+    symbol: "AAPL",
+    title: "Apple News",
+    id: widgetIdAAPL,
+    // Optionally override specific CSS for the second widget if needed
+    // css: { ... }
+  };
+  ReactDOM.render(
+    <App options={optionsAAPL} />,
+    document.getElementById(widgetIdAAPL)
   );
 } else {
   // production code

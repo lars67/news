@@ -10,7 +10,7 @@ const Row = styled(StyledDiv).attrs({ className: "row" })`
 `;
 
 const LeftColumn = styled(StyledDiv).attrs({
-  ["data-tip"]: ({ showTooltip }) => (Boolean(showTooltip) ? showTooltip : "")
+  'data-tip': ({ showTooltip }) => (Boolean(showTooltip) ? showTooltip : "")
 })`
   width: ${({ showImg }) => (showImg ? "34%" : "100%")} ${outlined};
 `;
@@ -177,7 +177,7 @@ const PanelItem = React.memo(
               css={imageWrapper}
               outlined={outlined === "imageWrapper"}
             >
-              <a href={url} target="_blank">
+              <a href={url} target="_blank" rel="noopener noreferrer">
                 <Image
                   css={cssImage}
                   outlined={outlined === "cssImage"}

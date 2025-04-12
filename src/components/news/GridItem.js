@@ -5,7 +5,7 @@ import getDefImage from "./defaultImages";
 import { outlined, StyledDiv } from "./utils";
 
 const Row = styled(StyledDiv).attrs({
-  ["data-tip"]: ({ showTooltip }) => (Boolean(showTooltip) ? showTooltip : "")
+  'data-tip': ({ showTooltip }) => (Boolean(showTooltip) ? showTooltip : "")
 })`
   display: flex;
   flex-direction: row;
@@ -107,7 +107,7 @@ const GridItem = React.memo(
       >
         {showImg && (
           <ImgWrapper css={imageWrapper} outlined={outlined === "imageWrapper"}>
-            <a href={url} target="_blank">
+            <a href={url} target="_blank" rel="noopener noreferrer">
               <Image
                 css={cssImage}
                 outlined={outlined === "cssImage"}

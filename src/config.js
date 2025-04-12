@@ -1,5 +1,5 @@
 const iex = {
-  proxyUrl: "https://top.softcapital.com:5065", //, https://apisse-tops.iextrading.com/1.0/
+  proxyUrl: process.env.REACT_APP_PROXY_URL || "https://top.softcapital.com:5065", // Use env variable or fallback
   widgetUrl: `${process.env.REACT_APP_SITE_URL}/widget`
 };
 

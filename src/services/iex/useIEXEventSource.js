@@ -15,7 +15,6 @@ const useIEXEventSource = (endPoint, startSymbol, targetMap, startData) => {
     eventSource && eventSource.current && eventSource.current.stop();
   };
 
-  const timer = useRef(null);
 
   useEffect(() => {
     setLoading(true);
