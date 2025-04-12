@@ -40,7 +40,7 @@ Right after the line you added in Step 2, add another block of code like this:
     const widgetSettings = {
         "symbol": "AAPL",        // Stock symbols (comma-separated, e.g., "AAPL,MSFT")
         "view": "panel",         // How it looks ('panel' or 'grid')
-        "showNews": "5",         // How many news items to show
+        "showNews": "5",         // How many news items to show (Note: The server provides a maximum, likely 10. This setting lets you show fewer than the maximum.)
         "showImg": true,         // Show images? (true or false)
         "showTooltip": true,     // Show tooltips? (true or false)
         "id": "my-news-widget",  // IMPORTANT: Must match the ID from Step 1!

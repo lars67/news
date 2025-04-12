@@ -31,4 +31,4 @@ The project follows a standard **Create React App (CRA)** structure. It's primar
 6.  The relevant hook (`useIEXFetch` for company data, `useIEXEventSource` for news) interacts with the configured proxy server using the endpoint and query parameters.
 7.  While data is loading, the relevant component (`App.js` or `Content`) shows a loading indicator.
 8.  Once data arrives, `App.js` passes `symbol`, `company` data, and `options` to the `Content` component (`src/components/news/index.js`).
-9.  `Content` component (and its children) render the news based on the received props and options.
+9.  `Content` component (and its children) render the news based on the received props and options. The number of articles received from the proxy appears to be limited (likely to 10), regardless of how many are available from the upstream source. The `showNews` option in the widget configuration further truncates this list if set to a lower number.
